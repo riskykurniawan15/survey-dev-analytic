@@ -11,6 +11,7 @@ from gambar_laporan import label_role, report_pngs
 from hipotesis import render_hypothesis
 from tampilan_regresi import render_regression
 from tampilan_regresi_sederhana import render_simple_regression
+from tampilan_clustering import render_clustering
 from insights import (
     MIN_SALARY,
     build_brief,
@@ -723,8 +724,8 @@ def main() -> None:
     show_metrics(filtered, len(respondents))
     st.write("")
 
-    overview, pay, tech, ai, hypo, simple, regression, table = st.tabs(
-        ["Ringkasan", "Kompensasi", "Teknologi", "Adopsi AI", "Uji hipotesis", "Regresi sederhana", "Regresi berganda", "Data"]
+    overview, pay, tech, ai, hypo, simple, regression, clustering, table = st.tabs(
+        ["Ringkasan", "Kompensasi", "Teknologi", "Adopsi AI", "Uji hipotesis", "Regresi sederhana", "Regresi berganda", "Clustering", "Data"]
     )
     with overview:
         render_overview(filtered, skills)
@@ -740,6 +741,8 @@ def main() -> None:
         render_simple_regression(filtered)
     with regression:
         render_regression(filtered)
+    with clustering:
+        render_clustering(filtered)
     with table:
         render_table(filtered)
 
