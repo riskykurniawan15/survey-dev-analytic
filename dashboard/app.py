@@ -753,4 +753,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    halaman = st.navigation([
+        st.Page(main, title="Survei Pengembang 2025 (Tugas 1–5)", icon=":material/bar_chart:", default=True),
+        st.Page("kebijakan.py", title="Kebijakan Mode Kerja 2022–2026 (Tugas 6)", icon=":material/policy:",
+                url_path="kebijakan"),
+    ])
+    halaman.run()

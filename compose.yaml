@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${APP_PORT:-8501}:8501"
+    volumes:
+      - type: bind
+        source: ./so_dev_survey.csv
+        target: /app/so_dev_survey.csv
+        read_only: true
+        bind:
+          create_host_path: false
+    init: true
+    restart: unless-stopped
